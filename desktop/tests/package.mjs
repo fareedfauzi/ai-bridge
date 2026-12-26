@@ -130,7 +130,7 @@ async function use(name, executable, place, port) {
 
 async function installed() {
   const place = home("installed");
-  const folder = path.join(temp, "Apps (ü) & co's", "AI Bridge");
+  const folder = path.join(temp, "Apps~1 (ü) & co's", "AI Bridge");
   const latest = path.join(release, setupName);
   const setup = (file = latest) => {
     const done = spawnSync(file, ["/S", "/currentuser", `/D=${folder}`], { windowsVerbatimArguments: true, timeout: 120_000 });
@@ -183,7 +183,7 @@ function contents(folder) {
 
 async function portable() {
   const place = home("portable");
-  const folder = path.join(temp, "USB (ü) & co's");
+  const folder = path.join(temp, "USB~1 (ü) & co's");
   fs.mkdirSync(folder);
   const executable = path.join(folder, portableName);
   fs.copyFileSync(path.join(release, portableName), executable);

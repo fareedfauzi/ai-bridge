@@ -107,10 +107,11 @@ it("runs only the bundled engine once packaged", () => {
 
 it("answers only its own page", () => {
   const dist = "file:///C:/app/dist/index.html";
+  expect(core.trustedPage("file:///C:/RUNNER~1/a%20b/index.html", "", "file:///C:/RUNNER%7E1/a%20b/index.html")).toBe(true);
   expect(core.trustedPage("http://localhost:5173/", "http://localhost:5173/", dist)).toBe(true);
   expect(core.trustedPage("http://localhost:5174/", "http://localhost:5173/", dist)).toBe(false);
   expect(core.trustedPage(dist + "#x", "", dist)).toBe(true);
-  for (const url of ["http://localhost:5173/", "file:///C:/app/dist/other.html", "https://example.invalid/", "about:blank"]) expect(core.trustedPage(url, "", dist)).toBe(false);
+  for (const url of ["http://localhost:5173/", "file:///C:/app/dist/other.html", "file:///C:/app/dist%2Findex.html", "file://host/C:/app/dist/index.html", "https://example.invalid/C:/app/dist/index.html", "https://example.invalid/", "about:blank"]) expect(core.trustedPage(url, "", dist)).toBe(false);
 });
 
 it("an export needs its own approval, which cannot launch anything", () => {

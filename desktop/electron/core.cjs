@@ -4,6 +4,7 @@ const { spawn } = require("child_process");
 const crypto = require("crypto");
 const fs = require("fs/promises");
 const path = require("path");
+const { fileURLToPath } = require("url");
 
 const PROVIDERS = ["antigravity", "codex", "claude", "opencode"];
 const SURFACES = ["cli", "desktop"];
@@ -158,7 +159,9 @@ async function describeDocument(file) {
 /** Only our own page may use the bridge. */
 function trustedPage(url, devUrl, distUrl) {
   if (devUrl) return new URL(url).origin === new URL(devUrl).origin;
-  return url.split(/[?#]/)[0].toLowerCase() === distUrl.toLowerCase();
+  // Compare paths, not text: Node writes "~" as %7E and Chromium does not, and Windows short folder names contain it.
+  try { return new URL(url).protocol === "file:" && fileURLToPath(url).toLowerCase() === fileURLToPath(distUrl).toLowerCase(); }
+  catch { return false; }
 }
 
 /** Permission to delete one session: given by a review, used once, and gone when another session is reviewed. */
