@@ -67,6 +67,7 @@ jobs:
           codesign --verify --deep --strict release/mac*/"AI Bridge.app"
           node tests/smoke.mjs release/mac*/"AI Bridge.app/Contents/MacOS/AI Bridge"
       - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }} # also after a failed package test, to examine them
         with:
           name: ai-bridge-${{ matrix.name }}
           retention-days: 14

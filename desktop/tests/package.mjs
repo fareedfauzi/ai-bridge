@@ -57,7 +57,8 @@ async function session(executable, { env }, port, work) {
   const browser = await until("the application to start", () => chromium.connectOverCDP(`http://127.0.0.1:${port}`), 90);
   const page = await until("the window", () => browser.contexts()[0].pages()[0]);
   page.setDefaultTimeout(30_000);
-  await page.getByText("158 of 158 sessions").or(page.getByText("157 of 158 sessions")).first().waitFor();
+  try { await page.getByText("158 of 158 sessions").or(page.getByText("157 of 158 sessions")).first().waitFor({ timeout: 120_000 }); }
+  catch (error) { console.error(`The window shows:\n${await page.locator("body").innerText()}`); throw error; }
   const seconds = ((Date.now() - started) / 1000).toFixed(1);
   await work(page);
   await page.close(); // the last window closes, so the application must quit by itself

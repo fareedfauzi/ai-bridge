@@ -299,6 +299,7 @@ class Directions(OpenCodeCase):
         real = launcher.subprocess.Popen
         with contextlib.redirect_stdout(out), mock.patch("sys.stdin", Terminal("yes\nv\nyes\n")), \
                 mock.patch.object(launcher, "_in_terminal", side_effect=lambda command, _: command), \
+                mock.patch.object(launcher, "_in_mac_terminal", side_effect=lambda command, *_: command), \
                 mock.patch.object(launcher.subprocess, "Popen",
                                   side_effect=lambda argv, **k: started if argv[0] == str(self.agent) else real(argv, **k)) as popen:
             self.assertEqual(main(["launch", identifier, "--target", target]), 0)

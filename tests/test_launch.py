@@ -56,6 +56,7 @@ class LaunchCase(BridgeCase):
         folder, meta = load_handover(self.folder.name)
         with mock.patch.object(launcher.subprocess, "Popen", return_value=process) as self.popen, \
                 mock.patch.object(launcher, "_in_terminal", side_effect=lambda command, _: command), \
+                mock.patch.object(launcher, "_in_mac_terminal", side_effect=lambda command, *_: command), \
                 mock.patch.object(launcher.subprocess, "run", return_value=listing):
             return launcher.launch(folder, meta, target, force, surface, ask, self.output.append)
 
