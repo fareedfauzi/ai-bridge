@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%; --foreground: 0 0% 11%; --sidebar: 0 0% 97%; --popover: 0 0% 100%;
+    --muted: 0 0% 96%; --muted-foreground: 0 0% 40%; --accent: 0 0% 94%; --border: 0 0% 89%; --input: 0 0% 84%;
+    --primary: 0 0% 13%; --primary-foreground: 0 0% 98%; --ring: 217 91% 55%;
+    --warning: 30 90% 33%; --success: 150 65% 27%; --destructive: 0 70% 45%;
+    color-scheme: light;
+  }
+  .dark {
+    --background: 0 0% 9%; --foreground: 0 0% 91%; --sidebar: 0 0% 7%; --popover: 0 0% 12%;
+    --muted: 0 0% 13%; --muted-foreground: 0 0% 62%; --accent: 0 0% 16%; --border: 0 0% 17%; --input: 0 0% 23%;
+    --primary: 0 0% 92%; --primary-foreground: 0 0% 9%; --ring: 217 91% 65%;
+    --warning: 38 85% 62%; --success: 150 45% 58%; --destructive: 0 80% 70%;
+    color-scheme: dark;
+  }
+  * { @apply border-border; }
+  html, body, #root { @apply h-full overflow-hidden; }
+  body { @apply bg-background font-sans text-base text-foreground antialiased; }
+  :focus-visible { @apply outline-none ring-2 ring-ring ring-offset-0; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 6px; background: hsl(var(--muted-foreground) / 0.4) content-box; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

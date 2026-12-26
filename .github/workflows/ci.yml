@@ -1,0 +1,76 @@
+name: CI
+
+# Tests and builds only. Nothing here publishes a release; see CONTRIBUTING.md.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: windows-x64, os: windows-latest, script: "build:win" }
+          - { name: linux-x64, os: ubuntu-22.04, script: "build:linux:x64" }
+          - { name: linux-arm64, os: ubuntu-22.04-arm, script: "build:linux:arm64" }
+          - { name: macos-arm64, os: macos-15, script: "build:mac:arm64" }
+          - { name: macos-x64, os: macos-15-intel, script: "build:mac:x64" }
+    defaults:
+      run:
+        shell: bash
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v7
+        id: python
+        with: { python-version: "3.11" }
+      - uses: actions/setup-node@v7
+        with: { node-version: "24", cache: npm, cache-dependency-path: desktop/package-lock.json }
+      - run: npm ci --no-audit --no-fund
+      - name: Python tests
+        working-directory: .
+        run: python -X utf8 -m unittest
+      - name: Interface tests
+        run: npm run typecheck && npm test
+      - name: Build packages
+        run: npm run ${{ matrix.script }}
+        env:
+          AI_BRIDGE_PYTHON: ${{ steps.python.outputs.python-path }}
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - name: Test the packages (Windows)
+        if: runner.os == 'Windows'
+        run: npm run test:package
+      - name: Test the packages (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy xvfb ./release/*.deb
+          APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a node tests/smoke.mjs release/*.AppImage
+          xvfb-run -a node tests/smoke.mjs "/opt/AI Bridge/ai-bridge-desktop"
+      - name: Test the application (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          codesign --verify --deep --strict release/mac*/"AI Bridge.app"
+          node tests/smoke.mjs release/mac*/"AI Bridge.app/Contents/MacOS/AI Bridge"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ai-bridge-${{ matrix.name }}
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            desktop/release/AI-Bridge-*
+            desktop/release/SHA256SUMS.txt

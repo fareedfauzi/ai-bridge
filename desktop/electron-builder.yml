@@ -1,0 +1,54 @@
+appId: com.aibridge.desktop
+productName: AI Bridge
+copyright: Copyright © 2026 fareedfauzi
+directories: { output: release, buildResources: build }
+# Only these reach the application. Nothing from the home folder, tests or handovers.
+files: [dist/**, electron/**, package.json]
+extraResources:
+  - { from: .engine/dist/ai-bridge-engine, to: engine }
+  - { from: ../LICENSE, to: LICENSE.txt }
+  - { from: ../THIRD-PARTY-NOTICES.md, to: THIRD-PARTY-NOTICES.md }
+beforeBuild: build/no-modules.cjs
+asar: true
+publish: null # CI and electron-builder never publish; see CONTRIBUTING.md
+electronLanguages: [en-US]
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+win:
+  icon: build/icon.ico
+  target: [{ target: nsis, arch: x64 }, { target: portable, arch: x64 }]
+nsis:
+  artifactName: AI-Bridge-${version}-Setup-x64.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createStartMenuShortcut: true
+  createDesktopShortcut: false # offered on the last page instead
+  shortcutName: AI Bridge
+  deleteAppDataOnUninstall: false
+  differentialPackage: false
+  packElevateHelper: false
+  include: build/installer.nsh
+portable:
+  artifactName: AI-Bridge-${version}-Portable-x64.${ext}
+  requestExecutionLevel: user
+  splashImage: build/splash.bmp # it unpacks for some seconds before the window appears
+linux:
+  icon: build/icon-1024.png
+  category: Development
+  synopsis: Hand AI coding sessions from one application to another
+  maintainer: fareedfauzi <56353946+fareedfauzi@users.noreply.github.com>
+  artifactName: AI-Bridge-${version}-linux-${arch}.${ext}
+  target: [AppImage, deb] # for the architecture of the building computer; see build/package.mjs
+mac:
+  icon: build/icon-1024.png
+  category: public.app-category.developer-tools
+  artifactName: AI-Bridge-${version}-mac-${arch}.${ext}
+  target: [dmg, zip]
+  identity: "-" # ad-hoc: Apple Silicon needs a signature to run at all. Not a Developer ID, and not notarized
+  hardenedRuntime: false
+  gatekeeperAssess: false

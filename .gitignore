@@ -1,0 +1,76 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node, Vite, TypeScript, Electron
+node_modules/
+.npm/
+.vite/
+*.tsbuildinfo
+desktop/dist/
+desktop/coverage/
+
+# PyInstaller and electron-builder
+desktop/.engine/
+desktop/release/
+*.spec
+*.exe
+*.msi
+*.AppImage
+*.deb
+*.dmg
+*.blockmap
+
+# Logs and temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Personal data: databases, settings, handovers, transcripts
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.jsonl
+library.json
+HANDOVER.md
+handovers/
+transcripts/
+
+# Credentials and signing material
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.cer
+*.mobileprovision
+credentials*.json
+
+# AI assistant settings of this folder
+.claude/
+.codex/
+.gemini/
+.opencode/
+CLAUDE.local.md
+
+# Internal notes and test runs, kept on the author's computer only
+docs/planning/
+docs/reviews/
+docs/screenshots/
+ai-bridge-validation/
