@@ -114,6 +114,8 @@ If it differs, or your organization does not allow unsigned software, do not run
 **Continue interrupted development.** Codex stopped in the middle of a feature. Hand its session to Claude Code CLI with the
 purpose *Continue*. The handover holds your requests, the changed files, failed commands and the last messages.
 
+<img width="1700" height="1070" alt="mermaid-diagram (1)" src="https://github.com/user-attachments/assets/7d3fda8c-68e8-448f-b33c-c176241560eb" />
+
 **Independent audit.** Hand a finished session to another application with the purpose *Review* and only the
 workspace state and requests. The default instructions ask it to inspect and report without changing files.
 
